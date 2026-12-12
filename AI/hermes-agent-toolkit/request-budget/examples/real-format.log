@@ -1,0 +1,6 @@
+2026-01-01 00:00:01,000 INFO [syn-a] agent.conversation_loop: API call #1: model=m1 provider=p1 in=1000 out=10 total=1010 latency=1.0s write=900 id=x
+2026-01-01 00:00:02,000 INFO [syn-b] agent.conversation_loop: API call #1: model=m1 provider=p1 in=500 out=20 total=520 latency=2.0s write=400 id=x
+2026-01-01 00:00:02,500 INFO gateway.run: unrelated line that must be ignored
+2026-01-01 00:00:03,000 INFO [syn-a] agent.conversation_loop: API call #2: model=m1 provider=p1 in=1100 out=15 total=1115 latency=1.5s cache=900/1100 (82%) write=100 id=x
+2026-01-01 00:00:04,000 INFO [syn-b] agent.conversation_loop: API call #2: model=m1 provider=p1 in=600 out=25 total=625 latency=3.0s cache=400/600 (67%) write=200 id=x
+2026-01-01 00:00:05,000 INFO [syn-a] agent.conversation_loop: API call #3: model=m1 provider=p1 in=1300 out=5 total=1305 latency=2.0s cache=1000/1300 (77%) write=300 id=x

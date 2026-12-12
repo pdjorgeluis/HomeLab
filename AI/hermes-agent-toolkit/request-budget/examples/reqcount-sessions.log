@@ -1,0 +1,5 @@
+API call #1: model=claude-3-5 provider=claude in=100 out=50 total=150 latency=1.0s [cache=0/100 (0%)] write=0 id=s1c1
+API call #2: model=claude-3-5 provider=claude in=200 out=100 total=300 latency=2.0s [cache=20/200 (10%)] write=1 id=s1c2
+API call #3: model=claude-3-5 provider=claude in=600 out=200 total=800 latency=3.0s [cache=60/600 (10%)] write=0 id=s1c3
+API call #1: model=claude-3-5 provider=claude in=100 out=50 total=150 latency=1.5s write=0 id=s2c1
+API call #2: model=claude-3-5 provider=claude in=300 out=150 total=450 latency=2.5s [cache=30/300 (10%)] write=1 id=s2c2

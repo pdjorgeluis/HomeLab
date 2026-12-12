@@ -15,6 +15,9 @@ Thumbs.db
 
 # Logs
 *.log
+# Synthetic example logs and test fixtures are .log files on purpose
+!AI/hermes-agent-toolkit/**/examples/*.log
+!AI/hermes-agent-toolkit/**/fixtures/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

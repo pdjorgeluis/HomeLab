@@ -1,0 +1,2 @@
+API call #2: model=a provider=p in=100 out=50 total=150 latency=1.0s write=0 id=x
+API call #3: model=a provider=p in=200 out=100 total=300 latency=2.0s write=0 id=y
