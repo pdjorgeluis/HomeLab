@@ -13,11 +13,11 @@ in its own folder with install steps, an example and a way to verify it.
 |---------|-------------------|--------|
 | [Metis and Momus](metis-momus/README.md) | Pre-planning review of a request and a go/no-go read of a drafted spec | Published |
 | [Change protocol](change-protocol/README.md) | One change, one commit, one dated changelog entry, one rollback runbook, with a shape-only checker and an installable skill | Published |
+| [Request budget](request-budget/README.md) | Fewer model requests and tokens per task: three installable skills (core, Claude plan, capped free tier) and a log-measuring tool | Published |
 
 More features are added one at a time. Planned topics, in no fixed order:
 a multi-agent profile layout, delegation rules, task-board dispatch, a
-knowledge-base wiki, repeatable
-agent creation, request-budget discipline, an MCP server stack, and small
+knowledge-base wiki, repeatable agent creation, an MCP server stack, and small
 read-only specialist agents.
 
 ## Layout
@@ -29,11 +29,16 @@ AI/hermes-agent-toolkit/
 │   ├── README.md              # what it is, install, verify
 │   ├── run-checks.sh          # verifies the snapshot from inside this repo
 │   └── agent-planning-tools/  # snapshot of the standalone project
-└── change-protocol/           # self-contained project: method, checker, skill
+├── change-protocol/           # self-contained project: method, checker, skill
+│   ├── README.md
+│   ├── install.py
+│   ├── scripts/check.sh
+│   └── tools/changeprotocol/  # checker, templates, example, skill
+└── request-budget/            # self-contained project: three skills and a log tool
     ├── README.md
     ├── install.py
     ├── scripts/check.sh
-    └── tools/changeprotocol/  # checker, templates, example, skill
+    └── tools/request-budget/  # measuring tool, tests, three skills
 ```
 
 ## Conventions for every feature page

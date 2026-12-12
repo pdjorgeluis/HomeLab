@@ -5,7 +5,7 @@ Personal homelab configuration, guides, and tooling.
 ## Contents
 
 - **AI/** — AI stack setup guide (Ollama, LiteLLM, OpenCode, OCX)
-- **AI/hermes-agent-toolkit/** — Hermes Agent features you can adopt (Metis and Momus plan review, a change protocol, more to come)
+- **AI/hermes-agent-toolkit/** — Hermes Agent features you can adopt (Metis and Momus plan review, a change protocol, request budget, more to come)
 
 ## Quick Start
 
@@ -19,7 +19,7 @@ See [AI/ai-stack.md](AI/ai-stack.md) for a complete guide to running:
 
 ### Hermes Agent Toolkit
 
-See [AI/hermes-agent-toolkit/](AI/hermes-agent-toolkit/README.md) for features from a working Hermes multi-agent setup, starting with [Metis and Momus](AI/hermes-agent-toolkit/metis-momus/README.md) and the [change protocol](AI/hermes-agent-toolkit/change-protocol/README.md).
+See [AI/hermes-agent-toolkit/](AI/hermes-agent-toolkit/README.md) for features from a working Hermes multi-agent setup, starting with [Metis and Momus](AI/hermes-agent-toolkit/metis-momus/README.md) the [change protocol](AI/hermes-agent-toolkit/change-protocol/README.md) and [request budget](AI/hermes-agent-toolkit/request-budget/README.md).
 
 ## Repository Structure
 
