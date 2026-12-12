@@ -403,6 +403,12 @@ API keys stored at `~/.local/share/opencode/auth.json`.
 
 ---
 
+## Related: Hermes Agent Toolkit
+
+Using Hermes Agent instead of (or next to) OpenCode? See [hermes-agent-toolkit/](hermes-agent-toolkit/README.md) for features you can adopt, such as the Metis and Momus plan-review advisors.
+
+---
+
 ## Useful Links
 
 - **Ollama:** <https://ollama.com/> · <https://docs.ollama.com/>
