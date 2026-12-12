@@ -27,7 +27,7 @@ at the two cheapest moments:
 2. **Before building** — Momus checks that a finished spec is complete,
    consistent and actually refers to files that exist.
 
-In our own household we run Metis when a request is ambiguous or complex, and
+In our own multi-agent setup we run Metis when a request is ambiguous or complex, and
 skip it for simple ones (a typo, a rename, a one-line fix). We run Momus on
 specs that are multi-step, irreversible or expensive.
 
