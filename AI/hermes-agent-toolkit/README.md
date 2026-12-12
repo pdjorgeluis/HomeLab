@@ -1,7 +1,7 @@
 # Hermes Agent Toolkit
 
 Features from a working multi-agent [Hermes Agent](https://hermes-agent.nousresearch.com/docs)
-household, written up so other Hermes users can adopt them. Each feature lives
+setup, written up so other Hermes users can adopt them. Each feature lives
 in its own folder with install steps, an example and a way to verify it.
 
 > Written from a real setup, with personal paths, names, hosts and keys removed.
@@ -12,10 +12,11 @@ in its own folder with install steps, an example and a way to verify it.
 | Feature | What it gives you | Status |
 |---------|-------------------|--------|
 | [Metis and Momus](metis-momus/README.md) | Pre-planning review of a request and a go/no-go read of a drafted spec | Published |
+| [Change protocol](change-protocol/README.md) | One change, one commit, one dated changelog entry, one rollback runbook, with a shape-only checker and an installable skill | Published |
 
 More features are added one at a time. Planned topics, in no fixed order:
-provider failover, a multi-agent profile layout, delegation rules, kanban
-dispatch, a change-and-rollback protocol, a knowledge-base wiki, repeatable
+a multi-agent profile layout, delegation rules, task-board dispatch, a
+knowledge-base wiki, repeatable
 agent creation, request-budget discipline, an MCP server stack, and small
 read-only specialist agents.
 
@@ -24,10 +25,15 @@ read-only specialist agents.
 ```
 AI/hermes-agent-toolkit/
 ├── README.md                  # this index
-└── metis-momus/
-    ├── README.md              # what it is, install, verify
-    ├── run-checks.sh          # verifies the snapshot from inside this repo
-    └── agent-planning-tools/  # snapshot of the standalone project
+├── metis-momus/
+│   ├── README.md              # what it is, install, verify
+│   ├── run-checks.sh          # verifies the snapshot from inside this repo
+│   └── agent-planning-tools/  # snapshot of the standalone project
+└── change-protocol/           # self-contained project: method, checker, skill
+    ├── README.md
+    ├── install.py
+    ├── scripts/check.sh
+    └── tools/changeprotocol/  # checker, templates, example, skill
 ```
 
 ## Conventions for every feature page
