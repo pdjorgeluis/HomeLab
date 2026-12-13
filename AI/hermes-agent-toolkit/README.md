@@ -14,9 +14,10 @@ in its own folder with install steps, an example and a way to verify it.
 | [Metis and Momus](metis-momus/README.md) | Pre-planning review of a request and a go/no-go read of a drafted spec | Published |
 | [Change protocol](change-protocol/README.md) | One change, one commit, one dated changelog entry, one rollback runbook, with a shape-only checker and an installable skill | Published |
 | [Request budget](request-budget/README.md) | Fewer model requests and tokens per task: three installable skills (core, Claude plan, capped free tier) and a log-measuring tool | Published |
+| [Delegation](delegation/README.md) | A proposal for layered delegation: a coordinator hands cards to leads and their teams. Starts with a way for your own agents to judge whether it fits you; three installable skills and a card checker | Ready for review |
 
 More features are added one at a time. Planned topics, in no fixed order:
-a multi-agent profile layout, delegation rules, task-board dispatch, a
+a multi-agent profile layout, task-board dispatch, a
 knowledge-base wiki, repeatable agent creation, an MCP server stack, and small
 read-only specialist agents.
 
@@ -34,11 +35,16 @@ AI/hermes-agent-toolkit/
 │   ├── install.py
 │   ├── scripts/check.sh
 │   └── tools/changeprotocol/  # checker, templates, example, skill
-└── request-budget/            # self-contained project: three skills and a log tool
+├── request-budget/            # self-contained project: three skills and a log tool
+│   ├── README.md
+│   ├── install.py
+│   ├── scripts/check.sh
+│   └── tools/request-budget/  # measuring tool, tests, three skills
+└── delegation/                # self-contained project: fit guide, contract, teams, card checker
     ├── README.md
     ├── install.py
     ├── scripts/check.sh
-    └── tools/request-budget/  # measuring tool, tests, three skills
+    └── tools/delegation/      # checker, templates, examples, three skills
 ```
 
 ## Conventions for every feature page
