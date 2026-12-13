@@ -1,0 +1,10 @@
+
+  MCP Servers:
+
+  Name             Transport                      Tools        Status    
+  ──────────────── ────────────────────────────── ──────────── ──────────
+  docs-server      npx -y @invented/docs-mcp      all          ✓ enabled
+  code-index       npx -y @invented/code-index    -2 excluded  ✗ disabled
+  web-search       https://a.invalid/?k=PLANTED1  all          ✓ enabled
+  notes-local      http://127.0.0.1:9999/mcp      all          ✗ disabled
+

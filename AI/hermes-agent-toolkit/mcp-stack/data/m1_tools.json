@@ -1,0 +1,997 @@
+{
+ "estimator": "tokens ~ ceil(characters / 4)  (estimate, not a tokenizer count)",
+ "serialisation": "per tool: name=len(name); description=len(description); schema=len(json.dumps(inputSchema, separators=(\",\",\":\"), sort_keys=False)); full_tool_json=len(json.dumps({\"name\",\"description\",\"inputSchema\"}, separators=(\",\",\":\"))). Words = whitespace split of description. Hermes adds an mcp_<server>_ name prefix and wraps in an OpenAI/Anthropic envelope; envelope not counted.",
+ "mcp_version": "2.3.0",
+ "servers": {
+  "context7": {
+   "tool_count": 2,
+   "name_chars": 28,
+   "description_chars": 2919,
+   "schema_chars": 2474,
+   "total_chars": 5548,
+   "words": 462,
+   "est_tokens": 1387,
+   "tools": [
+    {
+     "name": "resolve-library-id",
+     "name_chars": 18,
+     "description_chars": 1864,
+     "schema_chars": 801,
+     "full_json_chars": 2757,
+     "words": 287
+    },
+    {
+     "name": "query-docs",
+     "name_chars": 10,
+     "description_chars": 1055,
+     "schema_chars": 1673,
+     "full_json_chars": 2791,
+     "words": 175
+    }
+   ]
+  },
+  "grep_app": {
+   "tool_count": 2,
+   "name_chars": 21,
+   "description_chars": 526,
+   "schema_chars": 1010,
+   "total_chars": 1643,
+   "words": 74,
+   "est_tokens": 411,
+   "tools": [
+    {
+     "name": "grep_query",
+     "name_chars": 10,
+     "description_chars": 264,
+     "schema_chars": 505,
+     "full_json_chars": 822,
+     "words": 37
+    },
+    {
+     "name": "gitee_query",
+     "name_chars": 11,
+     "description_chars": 262,
+     "schema_chars": 505,
+     "full_json_chars": 821,
+     "words": 37
+    }
+   ]
+  },
+  "codegraph": {
+   "tool_count": 42,
+   "name_chars": 1050,
+   "description_chars": 19415,
+   "schema_chars": 19791,
+   "total_chars": 42193,
+   "words": 2685,
+   "est_tokens": 10549,
+   "tools": [
+    {
+     "name": "codegraph_get_dependency_graph",
+     "name_chars": 30,
+     "description_chars": 443,
+     "schema_chars": 711,
+     "full_json_chars": 1227,
+     "words": 59
+    },
+    {
+     "name": "codegraph_get_call_graph",
+     "name_chars": 24,
+     "description_chars": 336,
+     "schema_chars": 651,
+     "full_json_chars": 1054,
+     "words": 51
+    },
+    {
+     "name": "codegraph_analyze_impact",
+     "name_chars": 24,
+     "description_chars": 618,
+     "schema_chars": 500,
+     "full_json_chars": 1185,
+     "words": 79
+    },
+    {
+     "name": "codegraph_get_ai_context",
+     "name_chars": 24,
+     "description_chars": 944,
+     "schema_chars": 522,
+     "full_json_chars": 1543,
+     "words": 123
+    },
+    {
+     "name": "codegraph_get_edit_context",
+     "name_chars": 26,
+     "description_chars": 1153,
+     "schema_chars": 373,
+     "full_json_chars": 1625,
+     "words": 185
+    },
+    {
+     "name": "codegraph_get_curated_context",
+     "name_chars": 29,
+     "description_chars": 940,
+     "schema_chars": 611,
+     "full_json_chars": 1628,
+     "words": 124
+    },
+    {
+     "name": "codegraph_find_related_tests",
+     "name_chars": 28,
+     "description_chars": 386,
+     "schema_chars": 344,
+     "full_json_chars": 801,
+     "words": 59
+    },
+    {
+     "name": "codegraph_get_symbol_info",
+     "name_chars": 25,
+     "description_chars": 457,
+     "schema_chars": 409,
+     "full_json_chars": 934,
+     "words": 65
+    },
+    {
+     "name": "codegraph_analyze_complexity",
+     "name_chars": 28,
+     "description_chars": 894,
+     "schema_chars": 461,
+     "full_json_chars": 1431,
+     "words": 97
+    },
+    {
+     "name": "codegraph_get_module_summary",
+     "name_chars": 28,
+     "description_chars": 196,
+     "schema_chars": 361,
+     "full_json_chars": 633,
+     "words": 28
+    },
+    {
+     "name": "codegraph_find_circular_deps",
+     "name_chars": 28,
+     "description_chars": 498,
+     "schema_chars": 331,
+     "full_json_chars": 906,
+     "words": 71
+    },
+    {
+     "name": "codegraph_symbol_search",
+     "name_chars": 23,
+     "description_chars": 625,
+     "schema_chars": 715,
+     "full_json_chars": 1411,
+     "words": 84
+    },
+    {
+     "name": "codegraph_find_by_imports",
+     "name_chars": 25,
+     "description_chars": 494,
+     "schema_chars": 407,
+     "full_json_chars": 969,
+     "words": 68
+    },
+    {
+     "name": "codegraph_find_entry_points",
+     "name_chars": 27,
+     "description_chars": 562,
+     "schema_chars": 730,
+     "full_json_chars": 1362,
+     "words": 77
+    },
+    {
+     "name": "codegraph_find_hot_paths",
+     "name_chars": 24,
+     "description_chars": 491,
+     "schema_chars": 165,
+     "full_json_chars": 723,
+     "words": 69
+    },
+    {
+     "name": "codegraph_traverse_graph",
+     "name_chars": 24,
+     "description_chars": 467,
+     "schema_chars": 1052,
+     "full_json_chars": 1586,
+     "words": 57
+    },
+    {
+     "name": "codegraph_find_by_signature",
+     "name_chars": 27,
+     "description_chars": 450,
+     "schema_chars": 701,
+     "full_json_chars": 1221,
+     "words": 56
+    },
+    {
+     "name": "codegraph_search_by_pattern",
+     "name_chars": 27,
+     "description_chars": 412,
+     "schema_chars": 695,
+     "full_json_chars": 1179,
+     "words": 57
+    },
+    {
+     "name": "codegraph_search_by_error",
+     "name_chars": 25,
+     "description_chars": 552,
+     "schema_chars": 501,
+     "full_json_chars": 1127,
+     "words": 71
+    },
+    {
+     "name": "codegraph_get_callers",
+     "name_chars": 21,
+     "description_chars": 400,
+     "schema_chars": 491,
+     "full_json_chars": 955,
+     "words": 61
+    },
+    {
+     "name": "codegraph_get_callees",
+     "name_chars": 21,
+     "description_chars": 418,
+     "schema_chars": 491,
+     "full_json_chars": 973,
+     "words": 63
+    },
+    {
+     "name": "codegraph_get_detailed_symbol",
+     "name_chars": 29,
+     "description_chars": 504,
+     "schema_chars": 669,
+     "full_json_chars": 1250,
+     "words": 63
+    },
+    {
+     "name": "codegraph_memory_store",
+     "name_chars": 22,
+     "description_chars": 434,
+     "schema_chars": 1439,
+     "full_json_chars": 1943,
+     "words": 48
+    },
+    {
+     "name": "codegraph_memory_search",
+     "name_chars": 23,
+     "description_chars": 521,
+     "schema_chars": 601,
+     "full_json_chars": 1193,
+     "words": 64
+    },
+    {
+     "name": "codegraph_memory_get",
+     "name_chars": 20,
+     "description_chars": 114,
+     "schema_chars": 111,
+     "full_json_chars": 288,
+     "words": 20
+    },
+    {
+     "name": "codegraph_memory_context",
+     "name_chars": 24,
+     "description_chars": 355,
+     "schema_chars": 509,
+     "full_json_chars": 931,
+     "words": 54
+    },
+    {
+     "name": "codegraph_memory_invalidate",
+     "name_chars": 27,
+     "description_chars": 182,
+     "schema_chars": 113,
+     "full_json_chars": 365,
+     "words": 25
+    },
+    {
+     "name": "codegraph_memory_list",
+     "name_chars": 21,
+     "description_chars": 113,
+     "schema_chars": 465,
+     "full_json_chars": 642,
+     "words": 15
+    },
+    {
+     "name": "codegraph_memory_stats",
+     "name_chars": 22,
+     "description_chars": 74,
+     "schema_chars": 17,
+     "full_json_chars": 156,
+     "words": 12
+    },
+    {
+     "name": "codegraph_find_dead_imports",
+     "name_chars": 27,
+     "description_chars": 526,
+     "schema_chars": 307,
+     "full_json_chars": 908,
+     "words": 74
+    },
+    {
+     "name": "codegraph_find_implementors",
+     "name_chars": 27,
+     "description_chars": 443,
+     "schema_chars": 429,
+     "full_json_chars": 942,
+     "words": 63
+    },
+    {
+     "name": "codegraph_reindex_workspace",
+     "name_chars": 27,
+     "description_chars": 220,
+     "schema_chars": 246,
+     "full_json_chars": 541,
+     "words": 35
+    },
+    {
+     "name": "codegraph_index_files",
+     "name_chars": 21,
+     "description_chars": 418,
+     "schema_chars": 204,
+     "full_json_chars": 691,
+     "words": 64
+    },
+    {
+     "name": "codegraph_index_directory",
+     "name_chars": 25,
+     "description_chars": 478,
+     "schema_chars": 397,
+     "full_json_chars": 948,
+     "words": 69
+    },
+    {
+     "name": "codegraph_pr_context",
+     "name_chars": 20,
+     "description_chars": 442,
+     "schema_chars": 640,
+     "full_json_chars": 1150,
+     "words": 71
+    },
+    {
+     "name": "codegraph_index_markdown",
+     "name_chars": 24,
+     "description_chars": 453,
+     "schema_chars": 555,
+     "full_json_chars": 1075,
+     "words": 66
+    },
+    {
+     "name": "codegraph_search_docs",
+     "name_chars": 21,
+     "description_chars": 476,
+     "schema_chars": 294,
+     "full_json_chars": 841,
+     "words": 60
+    },
+    {
+     "name": "codegraph_list_doc_sources",
+     "name_chars": 26,
+     "description_chars": 202,
+     "schema_chars": 33,
+     "full_json_chars": 304,
+     "words": 30
+    },
+    {
+     "name": "codegraph_remove_doc_source",
+     "name_chars": 27,
+     "description_chars": 221,
+     "schema_chars": 239,
+     "full_json_chars": 530,
+     "words": 37
+    },
+    {
+     "name": "codegraph_verify_design",
+     "name_chars": 23,
+     "description_chars": 567,
+     "schema_chars": 743,
+     "full_json_chars": 1386,
+     "words": 77
+    },
+    {
+     "name": "codegraph_design_gaps",
+     "name_chars": 21,
+     "description_chars": 401,
+     "schema_chars": 193,
+     "full_json_chars": 658,
+     "words": 67
+    },
+    {
+     "name": "codegraph_generate_architecture_doc",
+     "name_chars": 35,
+     "description_chars": 535,
+     "schema_chars": 365,
+     "full_json_chars": 978,
+     "words": 67
+    }
+   ]
+  },
+  "lsp": {
+   "tool_count": 13,
+   "name_chars": 198,
+   "description_chars": 643,
+   "schema_chars": 4629,
+   "total_chars": 6029,
+   "words": 102,
+   "est_tokens": 1508,
+   "tools": [
+    {
+     "name": "lsp_init",
+     "name_chars": 8,
+     "description_chars": 157,
+     "schema_chars": 184,
+     "full_json_chars": 392,
+     "words": 25
+    },
+    {
+     "name": "lsp_definition",
+     "name_chars": 14,
+     "description_chars": 16,
+     "schema_chars": 315,
+     "full_json_chars": 388,
+     "words": 2
+    },
+    {
+     "name": "lsp_references",
+     "name_chars": 14,
+     "description_chars": 15,
+     "schema_chars": 355,
+     "full_json_chars": 427,
+     "words": 2
+    },
+    {
+     "name": "lsp_document_symbols",
+     "name_chars": 20,
+     "description_chars": 21,
+     "schema_chars": 129,
+     "full_json_chars": 213,
+     "words": 3
+    },
+    {
+     "name": "lsp_workspace_symbols",
+     "name_chars": 21,
+     "description_chars": 24,
+     "schema_chars": 123,
+     "full_json_chars": 211,
+     "words": 3
+    },
+    {
+     "name": "lsp_diagnostics",
+     "name_chars": 15,
+     "description_chars": 272,
+     "schema_chars": 209,
+     "full_json_chars": 539,
+     "words": 46
+    },
+    {
+     "name": "lsp_type_definition",
+     "name_chars": 19,
+     "description_chars": 21,
+     "schema_chars": 315,
+     "full_json_chars": 398,
+     "words": 3
+    },
+    {
+     "name": "lsp_implementation",
+     "name_chars": 18,
+     "description_chars": 20,
+     "schema_chars": 315,
+     "full_json_chars": 396,
+     "words": 2
+    },
+    {
+     "name": "lsp_health",
+     "name_chars": 10,
+     "description_chars": 22,
+     "schema_chars": 85,
+     "full_json_chars": 160,
+     "words": 4
+    },
+    {
+     "name": "lsp_rename",
+     "name_chars": 10,
+     "description_chars": 13,
+     "schema_chars": 353,
+     "full_json_chars": 419,
+     "words": 2
+    },
+    {
+     "name": "lsp_code_action",
+     "name_chars": 15,
+     "description_chars": 26,
+     "schema_chars": 1036,
+     "full_json_chars": 1120,
+     "words": 5
+    },
+    {
+     "name": "lsp_formatting",
+     "name_chars": 14,
+     "description_chars": 15,
+     "schema_chars": 328,
+     "full_json_chars": 400,
+     "words": 2
+    },
+    {
+     "name": "lsp_range_formatting",
+     "name_chars": 20,
+     "description_chars": 21,
+     "schema_chars": 882,
+     "full_json_chars": 966,
+     "words": 3
+    }
+   ]
+  },
+  "exa": {
+   "tool_count": 4,
+   "name_chars": 52,
+   "description_chars": 1744,
+   "schema_chars": 4764,
+   "total_chars": 6747,
+   "words": 274,
+   "est_tokens": 1687,
+   "tools": [
+    {
+     "name": "web_search_exa",
+     "name_chars": 14,
+     "description_chars": 566,
+     "schema_chars": 761,
+     "full_json_chars": 1396,
+     "words": 77
+    },
+    {
+     "name": "web_fetch_exa",
+     "name_chars": 13,
+     "description_chars": 337,
+     "schema_chars": 620,
+     "full_json_chars": 1016,
+     "words": 59
+    },
+    {
+     "name": "agent_run",
+     "name_chars": 9,
+     "description_chars": 616,
+     "schema_chars": 3089,
+     "full_json_chars": 3757,
+     "words": 99
+    },
+    {
+     "name": "agent_run_status",
+     "name_chars": 16,
+     "description_chars": 225,
+     "schema_chars": 294,
+     "full_json_chars": 578,
+     "words": 39
+    }
+   ]
+  },
+  "github": {
+   "tool_count": 46,
+   "name_chars": 730,
+   "description_chars": 7201,
+   "schema_chars": 39959,
+   "total_chars": 49905,
+   "words": 1155,
+   "est_tokens": 12477,
+   "tools": [
+    {
+     "name": "add_comment_to_pending_review",
+     "name_chars": 29,
+     "description_chars": 161,
+     "schema_chars": 1294,
+     "full_json_chars": 1527,
+     "words": 28
+    },
+    {
+     "name": "add_issue_comment",
+     "name_chars": 17,
+     "description_chars": 314,
+     "schema_chars": 869,
+     "full_json_chars": 1243,
+     "words": 57
+    },
+    {
+     "name": "add_reply_to_pull_request_comment",
+     "name_chars": 33,
+     "description_chars": 244,
+     "schema_chars": 828,
+     "full_json_chars": 1148,
+     "words": 45
+    },
+    {
+     "name": "create_branch",
+     "name_chars": 13,
+     "description_chars": 42,
+     "schema_chars": 382,
+     "full_json_chars": 480,
+     "words": 8
+    },
+    {
+     "name": "create_or_update_file",
+     "name_chars": 21,
+     "description_chars": 532,
+     "schema_chars": 1069,
+     "full_json_chars": 1671,
+     "words": 95
+    },
+    {
+     "name": "create_pull_request",
+     "name_chars": 19,
+     "description_chars": 49,
+     "schema_chars": 767,
+     "full_json_chars": 878,
+     "words": 9
+    },
+    {
+     "name": "create_repository",
+     "name_chars": 17,
+     "description_chars": 72,
+     "schema_chars": 524,
+     "full_json_chars": 656,
+     "words": 11
+    },
+    {
+     "name": "delete_file",
+     "name_chars": 11,
+     "description_chars": 38,
+     "schema_chars": 475,
+     "full_json_chars": 567,
+     "words": 7
+    },
+    {
+     "name": "fork_repository",
+     "name_chars": 15,
+     "description_chars": 66,
+     "schema_chars": 294,
+     "full_json_chars": 418,
+     "words": 10
+    },
+    {
+     "name": "get_commit",
+     "name_chars": 10,
+     "description_chars": 49,
+     "schema_chars": 942,
+     "full_json_chars": 1044,
+     "words": 9
+    },
+    {
+     "name": "get_file_contents",
+     "name_chars": 17,
+     "description_chars": 64,
+     "schema_chars": 1011,
+     "full_json_chars": 1135,
+     "words": 12
+    },
+    {
+     "name": "get_label",
+     "name_chars": 9,
+     "description_chars": 39,
+     "schema_chars": 313,
+     "full_json_chars": 404,
+     "words": 7
+    },
+    {
+     "name": "get_latest_release",
+     "name_chars": 18,
+     "description_chars": 45,
+     "schema_chars": 221,
+     "full_json_chars": 327,
+     "words": 8
+    },
+    {
+     "name": "get_me",
+     "name_chars": 6,
+     "description_chars": 171,
+     "schema_chars": 33,
+     "full_json_chars": 253,
+     "words": 30
+    },
+    {
+     "name": "get_release_by_tag",
+     "name_chars": 18,
+     "description_chars": 61,
+     "schema_chars": 293,
+     "full_json_chars": 415,
+     "words": 12
+    },
+    {
+     "name": "get_tag",
+     "name_chars": 7,
+     "description_chars": 59,
+     "schema_chars": 276,
+     "full_json_chars": 385,
+     "words": 11
+    },
+    {
+     "name": "get_team_members",
+     "name_chars": 16,
+     "description_chars": 120,
+     "schema_chars": 210,
+     "full_json_chars": 389,
+     "words": 17
+    },
+    {
+     "name": "get_teams",
+     "name_chars": 9,
+     "description_chars": 110,
+     "schema_chars": 146,
+     "full_json_chars": 308,
+     "words": 18
+    },
+    {
+     "name": "issue_read",
+     "name_chars": 10,
+     "description_chars": 62,
+     "schema_chars": 1265,
+     "full_json_chars": 1380,
+     "words": 10
+    },
+    {
+     "name": "issue_write",
+     "name_chars": 11,
+     "description_chars": 64,
+     "schema_chars": 3518,
+     "full_json_chars": 3636,
+     "words": 12
+    },
+    {
+     "name": "list_branches",
+     "name_chars": 13,
+     "description_chars": 36,
+     "schema_chars": 428,
+     "full_json_chars": 520,
+     "words": 6
+    },
+    {
+     "name": "list_commits",
+     "name_chars": 12,
+     "description_chars": 178,
+     "schema_chars": 1427,
+     "full_json_chars": 1660,
+     "words": 33
+    },
+    {
+     "name": "list_issue_fields",
+     "name_chars": 17,
+     "description_chars": 253,
+     "schema_chars": 437,
+     "full_json_chars": 750,
+     "words": 36
+    },
+    {
+     "name": "list_issue_types",
+     "name_chars": 16,
+     "description_chars": 132,
+     "schema_chars": 381,
+     "full_json_chars": 572,
+     "words": 20
+    },
+    {
+     "name": "list_issues",
+     "name_chars": 11,
+     "description_chars": 137,
+     "schema_chars": 2149,
+     "full_json_chars": 2340,
+     "words": 20
+    },
+    {
+     "name": "list_pull_requests",
+     "name_chars": 18,
+     "description_chars": 148,
+     "schema_chars": 1420,
+     "full_json_chars": 1629,
+     "words": 25
+    },
+    {
+     "name": "list_releases",
+     "name_chars": 13,
+     "description_chars": 36,
+     "schema_chars": 808,
+     "full_json_chars": 900,
+     "words": 6
+    },
+    {
+     "name": "list_repository_collaborators",
+     "name_chars": 29,
+     "description_chars": 219,
+     "schema_chars": 710,
+     "full_json_chars": 1001,
+     "words": 31
+    },
+    {
+     "name": "list_tags",
+     "name_chars": 9,
+     "description_chars": 36,
+     "schema_chars": 428,
+     "full_json_chars": 516,
+     "words": 7
+    },
+    {
+     "name": "merge_pull_request",
+     "name_chars": 18,
+     "description_chars": 44,
+     "schema_chars": 651,
+     "full_json_chars": 756,
+     "words": 8
+    },
+    {
+     "name": "pull_request_read",
+     "name_chars": 17,
+     "description_chars": 64,
+     "schema_chars": 2438,
+     "full_json_chars": 2562,
+     "words": 10
+    },
+    {
+     "name": "pull_request_review_write",
+     "name_chars": 25,
+     "description_chars": 1115,
+     "schema_chars": 1158,
+     "full_json_chars": 2361,
+     "words": 171
+    },
+    {
+     "name": "push_files",
+     "name_chars": 10,
+     "description_chars": 61,
+     "schema_chars": 707,
+     "full_json_chars": 821,
+     "words": 11
+    },
+    {
+     "name": "request_copilot_review",
+     "name_chars": 22,
+     "description_chars": 150,
+     "schema_chars": 301,
+     "full_json_chars": 516,
+     "words": 24
+    },
+    {
+     "name": "run_secret_scanning",
+     "name_chars": 19,
+     "description_chars": 670,
+     "schema_chars": 533,
+     "full_json_chars": 1272,
+     "words": 105
+    },
+    {
+     "name": "search_code",
+     "name_chars": 11,
+     "description_chars": 175,
+     "schema_chars": 1311,
+     "full_json_chars": 1540,
+     "words": 25
+    },
+    {
+     "name": "search_commits",
+     "name_chars": 14,
+     "description_chars": 207,
+     "schema_chars": 1209,
+     "full_json_chars": 1473,
+     "words": 29
+    },
+    {
+     "name": "search_issues",
+     "name_chars": 13,
+     "description_chars": 336,
+     "schema_chars": 1722,
+     "full_json_chars": 2118,
+     "words": 45
+    },
+    {
+     "name": "search_pull_requests",
+     "name_chars": 20,
+     "description_chars": 98,
+     "schema_chars": 1631,
+     "full_json_chars": 1792,
+     "words": 15
+    },
+    {
+     "name": "search_repositories",
+     "name_chars": 19,
+     "description_chars": 182,
+     "schema_chars": 993,
+     "full_json_chars": 1237,
+     "words": 23
+    },
+    {
+     "name": "search_users",
+     "name_chars": 12,
+     "description_chars": 134,
+     "schema_chars": 674,
+     "full_json_chars": 863,
+     "words": 19
+    },
+    {
+     "name": "sub_issue_write",
+     "name_chars": 15,
+     "description_chars": 57,
+     "schema_chars": 1431,
+     "full_json_chars": 1546,
+     "words": 11
+    },
+    {
+     "name": "ui_get",
+     "name_chars": 6,
+     "description_chars": 107,
+     "schema_chars": 494,
+     "full_json_chars": 650,
+     "words": 15
+    },
+    {
+     "name": "update_issue_comment",
+     "name_chars": 20,
+     "description_chars": 128,
+     "schema_chars": 497,
+     "full_json_chars": 688,
+     "words": 20
+    },
+    {
+     "name": "update_pull_request",
+     "name_chars": 19,
+     "description_chars": 55,
+     "schema_chars": 890,
+     "full_json_chars": 1007,
+     "words": 9
+    },
+    {
+     "name": "update_pull_request_branch",
+     "name_chars": 26,
+     "description_chars": 81,
+     "schema_chars": 401,
+     "full_json_chars": 551,
+     "words": 15
+    }
+   ]
+  },
+  "local-knowledge-base": {
+   "tool_count": 5,
+   "name_chars": 63,
+   "description_chars": 407,
+   "schema_chars": 644,
+   "total_chars": 1329,
+   "words": 61,
+   "est_tokens": 333,
+   "tools": [
+    {
+     "name": "library_search",
+     "name_chars": 14,
+     "description_chars": 83,
+     "schema_chars": 193,
+     "full_json_chars": 333,
+     "words": 12
+    },
+    {
+     "name": "library_read",
+     "name_chars": 12,
+     "description_chars": 103,
+     "schema_chars": 136,
+     "full_json_chars": 294,
+     "words": 15
+    },
+    {
+     "name": "library_index",
+     "name_chars": 13,
+     "description_chars": 58,
+     "schema_chars": 63,
+     "full_json_chars": 177,
+     "words": 9
+    },
+    {
+     "name": "library_log",
+     "name_chars": 11,
+     "description_chars": 50,
+     "schema_chars": 118,
+     "full_json_chars": 222,
+     "words": 9
+    },
+    {
+     "name": "library_query",
+     "name_chars": 13,
+     "description_chars": 113,
+     "schema_chars": 134,
+     "full_json_chars": 303,
+     "words": 16
+    }
+   ]
+  }
+ },
+ "unreachable": {}
+}

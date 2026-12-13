@@ -1,0 +1,14 @@
+hermes version: 0.22.6 (tested: 0.22.6)
+profiles: 3  servers: 5
+
+profile  docs-server  code-index  notes-local  web-search  ticker
+alpha    on           on          off          off         -
+beta     on           off         off          on          -
+gamma    on           on          off          -           on
+
+FINDING same-on-everywhere: docs-server
+FINDING unused: notes-local
+FINDING heavy-on-narrow: alpha: 2 enabled server(s) (a count, not a verdict)
+FINDING heavy-on-narrow: beta: 2 enabled server(s) (a count, not a verdict)
+FINDING heavy-on-narrow: gamma: 3 enabled server(s) (a count, not a verdict)
+RESULT: OK

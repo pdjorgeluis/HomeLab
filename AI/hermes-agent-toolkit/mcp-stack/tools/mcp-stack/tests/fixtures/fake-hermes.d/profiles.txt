@@ -1,0 +1,7 @@
+
+ Profile          Model                        Gateway      Alias        Distribution
+ ───────────────    ───────────────────────────    ───────────    ───────────    ────────────────────
+  alpha           model-one                    running      —            —
+ ◆beta            model-one                    stopped      beta         —
+  gamma           model-two                    stopped      gamma        —
+

@@ -1,0 +1,39 @@
+### hermes mcp test context7
+  Transport: stdio → npx
+  Auth: none
+  ✓ Connected (1212ms)
+  ✓ Tools discovered: 2
+### hermes mcp test grep_app
+  Transport: stdio → npx
+  Auth: none
+  ✓ Connected (1021ms)
+  ✓ Tools discovered: 2
+### hermes mcp test codegraph
+  Transport: stdio → npx
+  Auth: none
+  ✓ Connected (2729ms)
+  ✓ Tools discovered: 42
+    codegraph_search_by_error            Find functions that throw, catch, or handle specific er...
+### hermes mcp test lsp
+  Transport: stdio → npx
+  Auth: none
+  ✓ Connected (1426ms)
+  ✓ Tools discovered: 13
+    lsp_diagnostics                      Get errors and warnings. Pass a file path to trigger an...
+### hermes mcp test exa
+  ✗ Server 'exa' not found in config.
+### hermes mcp test github
+  Transport: HTTP → https://api.githubcopilot.com/mcp/
+    Authorization: ***
+  ✓ Connected (3907ms)
+  ✓ Tools discovered: 46
+### hermes mcp test local-knowledge-base
+  Transport: HTTP → http://127.0.0.1:<port>/mcp
+  Auth: none
+  ✓ Connected (947ms)
+  ✓ Tools discovered: 5
+### hermes -p <profile> mcp test exa
+  Transport: HTTP → https://mcp.exa.ai/mcp
+    Authorization: ***
+  ✓ Connected (2953ms)
+  ✓ Tools discovered: 4

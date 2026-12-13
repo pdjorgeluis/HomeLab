@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# fake-hermes: a stand-in for the `hermes` command that prints INVENTED output.
+# It reads canned files from $FAKE_HERMES_DIR (default: fake-hermes.d beside this script)
+# and, when $FAKE_HERMES_LOG is set, appends one line per call so tests can see what was run.
+# It never touches a real profile, a real config or the network.
+d="${FAKE_HERMES_DIR:-$(dirname "$0")/fake-hermes.d}"
+[ -n "${FAKE_HERMES_LOG:-}" ] && printf '%s\n' "$*" >> "$FAKE_HERMES_LOG"
+if [ "${1:-}" = "--version" ]; then
+  cat "$d/version.txt"; exit 0
+fi
+if [ "${1:-}" = "profile" ] && [ "${2:-}" = "list" ]; then
+  cat "$d/profiles.txt"; exit 0
+fi
+if [ "${1:-}" = "-p" ] && [ "${3:-}" = "mcp" ]; then
+  p="$2"
+  case "${4:-}" in
+    list)
+      f="$d/$p.list.txt"
+      if [ -f "$f" ]; then cat "$f"; exit 0; fi
+      echo "Error: profile '$p' does not exist." >&2; exit 1 ;;
+    test)
+      f="$d/$p.test.${5:-}.txt"
+      if [ -f "$f" ]; then cat "$f"; exit 0; fi
+      printf "  \xe2\x9c\x97 Server '%s' not found in config.\n" "${5:-}"; exit 1 ;;
+  esac
+fi
+echo "fake-hermes: unsupported call: $*" >&2; exit 64

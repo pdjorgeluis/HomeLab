@@ -1,0 +1,47 @@
+{
+  "estimated_cost_usd": 0.047762,
+  "cost_status": "estimated",
+  "cost_source": "provider_cost_api",
+  "input_tokens": 12113,
+  "output_tokens": 4,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 11748,
+  "reasoning_tokens": 0,
+  "total_tokens": 12117,
+  "api_calls": 1,
+  "model": "claude-sonnet-5-5[1m]",
+  "provider": "<provider>",
+  "session_id": "<session>",
+  "completed": true,
+  "partial": false,
+  "interrupted": false,
+  "turn_exit_reason": "text_response(finish_reason=stop)",
+  "failed": false,
+  "service_tier": null,
+  "auxiliary": {
+    "api_calls": 1,
+    "input_tokens": 379,
+    "output_tokens": 17,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 560,
+    "reasoning_tokens": 0,
+    "estimated_cost_usd": 0.003168,
+    "total_tokens": 396,
+    "by_task": {
+      "title_generation": {
+        "api_calls": 1,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 560,
+        "estimated_cost_usd": 0.003168,
+        "input_tokens": 379,
+        "output_tokens": 17,
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "total_including_auxiliary": {
+    "estimated_cost_usd": 0.050929999999999996,
+    "total_tokens": 12513,
+    "api_calls": 2
+  }
+}

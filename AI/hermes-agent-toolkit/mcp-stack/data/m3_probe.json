@@ -1,0 +1,71 @@
+{
+ "note": "5 of max 6 hermes -z runs used. input_tokens = API call #1 \"in=\" (includes cache read+write). Each -z run also made one auxiliary title_generation call (379 in), not counted in input_tokens above. The sixth run was not spent.",
+ "finding": "-t <non-MCP toolsets> does NOT exclude MCP servers: runs 1,4,5 carried every MCP tool. Only naming a server (context7, github) restricted MCP to that server. A true no-MCP baseline was therefore NOT obtained.",
+ "runs": [
+  {
+   "run": 1,
+   "command": "hermes -p <profile> -z 'Reply with exactly one word: ok' -t file --usage-file m3_run1_usage.json",
+   "session_id": "<session>",
+   "toolsets_passed": "file",
+   "mcp_servers_actually_in_tool_list": "all MCP leaked in (132 deferrable)",
+   "tool_search_log": "4 visible, 132 deferred (~30711 tok)",
+   "input_tokens": 12113,
+   "cache_read": 0,
+   "cache_write": 11748,
+   "api_calls_main": 1,
+   "auxiliary_title_call_input": 379
+  },
+  {
+   "run": 2,
+   "command": "hermes -p <profile> -z 'Reply with exactly one word: ok' -t file,context7 --usage-file m3_run2_usage.json",
+   "session_id": "<session>",
+   "toolsets_passed": "file,context7",
+   "mcp_servers_actually_in_tool_list": "context7 only (6 deferrable)",
+   "tool_search_log": "4 visible, 6 deferred (~1530 tok)",
+   "input_tokens": 7596,
+   "cache_read": 0,
+   "cache_write": 7231,
+   "api_calls_main": 1,
+   "auxiliary_title_call_input": 379
+  },
+  {
+   "run": 3,
+   "command": "hermes -p <profile> -z 'Reply with exactly one word: ok' -t file,github --usage-file m3_run3_usage.json",
+   "session_id": "<session>",
+   "toolsets_passed": "file,github",
+   "mcp_servers_actually_in_tool_list": "github only (50 deferrable)",
+   "tool_search_log": "4 visible, 50 deferred (~13248 tok)",
+   "input_tokens": 9043,
+   "cache_read": 0,
+   "cache_write": 8678,
+   "api_calls_main": 1,
+   "auxiliary_title_call_input": 379
+  },
+  {
+   "run": 4,
+   "command": "hermes -p <profile> -z 'Reply with exactly one word: ok' -t file --usage-file m3_run4_usage.json",
+   "session_id": "<session>",
+   "toolsets_passed": "file",
+   "mcp_servers_actually_in_tool_list": "repeat of run 1",
+   "tool_search_log": "(same as run 1, in= identical)",
+   "input_tokens": 12113,
+   "cache_read": 11748,
+   "cache_write": 0,
+   "api_calls_main": 1,
+   "auxiliary_title_call_input": 379
+  },
+  {
+   "run": 5,
+   "command": "hermes -p <profile> -z 'Reply with exactly one word: ok' -t file,terminal --usage-file m3_run5_usage.json",
+   "session_id": "<session>",
+   "toolsets_passed": "file,terminal",
+   "mcp_servers_actually_in_tool_list": "all MCP leaked in (133 deferrable)",
+   "tool_search_log": "5 visible, 133 deferred (~31088 tok)",
+   "input_tokens": 13074,
+   "cache_read": 0,
+   "cache_write": 12709,
+   "api_calls_main": 1,
+   "auxiliary_title_call_input": 379
+  }
+ ]
+}
