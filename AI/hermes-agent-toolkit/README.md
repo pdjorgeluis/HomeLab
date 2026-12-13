@@ -15,10 +15,10 @@ in its own folder with install steps, an example and a way to verify it.
 | [Change protocol](change-protocol/README.md) | One change, one commit, one dated changelog entry, one rollback runbook, with a shape-only checker and an installable skill | Published |
 | [Request budget](request-budget/README.md) | Fewer model requests and tokens per task: three installable skills (core, Claude plan, capped free tier) and a log-measuring tool | Published |
 | [Delegation](delegation/README.md) | A proposal for layered delegation: a coordinator hands cards to leads and their teams. Starts with a way for your own agents to judge whether it fits you; three installable skills and a card checker | Published |
+| [Library](library/README.md) | A compiled markdown knowledge base that agents keep: a fit guide so your own agents can judge it, an ingest tool, a lint, a scaffold, three installable skills, and an optional read-only search server with a session-start hook (with the costs of the hook spelled out) | Ready for review |
 
 More features are added one at a time. Planned topics, in no fixed order:
-a multi-agent profile layout, task-board dispatch, a
-knowledge-base wiki, repeatable agent creation, an MCP server stack, and small
+a multi-agent profile layout, task-board dispatch, repeatable agent creation, an MCP server stack, and small
 read-only specialist agents.
 
 ## Layout
@@ -40,11 +40,16 @@ AI/hermes-agent-toolkit/
 │   ├── install.py
 │   ├── scripts/check.sh
 │   └── tools/request-budget/  # measuring tool, tests, three skills
-└── delegation/                # self-contained project: fit guide, contract, teams, card checker
+├── delegation/                # self-contained project: fit guide, contract, teams, card checker
+│   ├── README.md
+│   ├── install.py
+│   ├── scripts/check.sh
+│   └── tools/delegation/      # checker, templates, examples, three skills
+└── library/                   # self-contained project: compiled knowledge base, tools, optional server
     ├── README.md
     ├── install.py
     ├── scripts/check.sh
-    └── tools/delegation/      # checker, templates, examples, three skills
+    └── tools/library/         # ingest, lint, scaffold, server, templates, example, three skills
 ```
 
 ## Conventions for every feature page
