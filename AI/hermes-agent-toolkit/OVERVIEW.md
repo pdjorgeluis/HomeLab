@@ -1,16 +1,16 @@
 # Hermes Agent Toolkit: start here
 
-**Abstract.** The toolkit is seven separate pages, each a proposal for running agents on Hermes, and none requires another. They are not equally documented: four have a fit guide and ask "Should you adopt this? Maybe not", one keeps its guidance in a workflow document, and two have no fit guide. The whole toolkit was written from one setup and tested on Hermes only, and a page claims a measured result only where section 5 says so.
+**Abstract.** The toolkit is eight separate pages, each a proposal for running agents on Hermes, and none requires another. They are not equally documented: five have a fit guide and ask "Should you adopt this? Maybe not", one keeps its guidance in a workflow document, and two have no fit guide. The whole toolkit was written from one setup and tested on Hermes only, and a page claims a measured result only where section 5 says so.
 
 As of 2026-12-13, written against Hermes v0.22.6.
 
 ## 1. What this is
 
-Seven self-contained pages, each in its own folder. Every one is a proposal, never a requirement. Most share these conventions (the exceptions are under the map):
+Eight self-contained pages, each in its own folder. Every one is a proposal, never a requirement. Most share these conventions (the exceptions are under the map):
 
 - Python standard library only, apart from the optional third-party `mcp` client where noted.
 - An `install.py` with `--dry-run` and `--uninstall` that prints a manifest of the files it wrote.
-- No silent edit to files of yours. `delegation`, `library`, `mcp-stack` and `it-team` state in their install documents that the installer never edits a configuration or an existing skill (`mcp-stack` also: services and hooks); `change-protocol` states that it never edits an existing instruction file; `request-budget` does not overwrite a differing skill unless you pass `--yes`, and then keeps a backup.
+- No silent edit to files of yours. `delegation`, `library`, `mcp-stack`, `it-team` and `code-team` state in their install documents that the installer never edits a configuration or an existing skill (`mcp-stack` also: services and hooks); `change-protocol` states that it never edits an existing instruction file; `request-budget` does not overwrite a differing skill unless you pass `--yes`, and then keeps a backup.
 - A privacy scan for contributors, and the one-line sentence in section 8.
 
 The [index](README.md) lists the pages with their status. This page is the guide.
@@ -26,8 +26,9 @@ The [index](README.md) lists the pages with their status. This page is the guide
 | [library](library/README.md) | Keeping a compiled markdown knowledge base that agents maintain | `ingest.py`, `lint.py`, `init.py`, an optional read-only server. Skills: 3 | [ADOPTION](library/docs/ADOPTION.md) | Python 3.10 or newer; the optional server needs `mcp` and `curl` |
 | [mcp-stack](mcp-stack/README.md) | Choosing, provisioning, auditing and costing MCP servers per profile | `mcpmatrix.py`, `mcpsize.py`. Skills: 2 | [ADOPTION](mcp-stack/docs/ADOPTION.md) | Python 3.10 or newer; Hermes; `mcpsize.py` needs `mcp` |
 | [it-team](it-team/README.md) | Running a small IT operations team of agent profiles over a self-hosted lab, with a human who approves | `plancheck.py`, templates, role charters, a worked example. Skills: 13 | [ADOPTION](it-team/docs/ADOPTION.md) | Python 3.10 or newer; `git`; for the roles, Hermes profiles and the task board |
+| [code-team](code-team/README.md) | Running software work through one orchestrator and three workers (scout, builder, verifier) with a human who ratifies | `codecheck.py` for four record kinds, templates, role charters, a worked example. Skills: 9 | [ADOPTION](code-team/docs/ADOPTION.md) | Python 3.10 or newer; `git`; for the roles, Hermes profiles and the task board |
 
-Differences from the shared conventions. `change-protocol` and `metis-momus` also install their tools, not only skills, and neither has an `-alt` name fallback (the other five do). `metis-momus` sends the text you submit to the model backend you configure ([README, Your data](metis-momus/README.md)).
+Differences from the shared conventions. `change-protocol` and `metis-momus` also install their tools, not only skills, and neither has an `-alt` name fallback (the other six do). `metis-momus` sends the text you submit to the model backend you configure ([README, Your data](metis-momus/README.md)).
 
 ## 3. Which page first
 
@@ -40,8 +41,9 @@ Differences from the shared conventions. `change-protocol` and `metis-momus` als
 | "I keep re-asking the same questions about a pile of sources" | [library](library/docs/ADOPTION.md) |
 | "Every profile has different MCP servers and I cannot say why" | [mcp-stack](mcp-stack/docs/ADOPTION.md) |
 | "Agents may change my servers, network or storage, and I want gates" | [it-team](it-team/docs/ADOPTION.md) |
+| "My agents write code and I want an independent check before anything ships" | [code-team](code-team/docs/ADOPTION.md) |
 
-Each of the four fit guides can end in "do not adopt". That is a normal outcome.
+Each of the five fit guides can end in "do not adopt". That is a normal outcome.
 
 ## 4. How the pages relate
 
@@ -54,9 +56,11 @@ Only relations that a page states in its own text are listed here.
 - `library` and `mcp-stack` adapt the same four parts from `change-protocol`, `request-budget` and `delegation` ([library NOTICE](library/NOTICE.md), [mcp-stack NOTICE](mcp-stack/NOTICE.md)).
 - `it-team` names the other five as related pages ([README, Documentation](it-team/README.md)). Its method names `metis-momus` as one way to get an independent plan review, and its fit guide names `change-protocol` and `delegation` as alternatives ([METHOD](it-team/docs/METHOD.md), [ADOPTION](it-team/docs/ADOPTION.md)).
 
+- `code-team` adapts its installer, privacy scanner and check script in layout and convention from earlier projects of this toolkit, without naming which ([NOTICE](code-team/NOTICE.md)). It names `delegation`, `it-team`, `metis-momus`, `change-protocol` and `request-budget` as related pages, linked or named only ([README](code-team/README.md)).
+
 These are credits for borrowed layout and conventions. No page lists another as a requirement.
 
-**Suggested reading order (a suggestion, not a rule).** Following the credits above, a page that reuses another's conventions comes after it: `change-protocol`, `request-budget`, `delegation`, then `library` and `mcp-stack`, then `it-team`. `metis-momus` stands alone; read it whenever its problem is yours.
+**Suggested reading order (a suggestion, not a rule).** Following the credits above, a page that reuses another's conventions comes after it: `change-protocol`, `request-budget`, `delegation`, then `library` and `mcp-stack`, then `it-team` and `code-team`. `metis-momus` stands alone; read it whenever its problem is yours.
 
 ## 5. What they share, and what they do not prove
 
@@ -71,7 +75,7 @@ These are credits for borrowed layout and conventions. No page lists another as 
 | `mcp-stack` | Tool-list sizes of MCP servers, how Hermes presents MCP tools, and first-call input tokens, on one machine ([measurements](mcp-stack/docs/MEASUREMENTS.md)). Its fit guide says these are cost figures only, and nothing measures a benefit |
 | `library` | Timings and sizes of its optional session-start hook, on one machine, one day, against a ten-page example; no measurement that the hook or the library helps ([ADOPTION](library/docs/ADOPTION.md)) |
 | `request-budget` | Nothing of its own. It ships a tool that counts requests and tokens in a log you supply, and its eighth habit says to measure before claiming a saving |
-| `delegation`, `it-team` | Nothing. Each says plainly that it has no measured benefit |
+| `delegation`, `it-team`, `code-team` | Nothing. Each says plainly that it has no measured benefit |
 | `change-protocol`, `metis-momus` | Nothing. Neither page reports a measurement |
 
 - **Vendor commands not run on your version.** `it-team` says its product commands come from vendor documentation and were not run against your versions ([README](it-team/README.md)). `delegation`, `library` and `mcp-stack` list in their GROUNDS documents each Hermes command with the command that was run.
@@ -80,7 +84,7 @@ These are credits for borrowed layout and conventions. No page lists another as 
 
 1. Read the page's fit guide (the map names it). Stop here if the answer is "do not adopt".
 2. From the page's folder, preview: `python3 install.py --target hermes --dry-run`. It writes nothing.
-3. Install: `python3 install.py --target hermes`. If a skill of the same name already exists and differs, the installer of five pages leaves yours alone and installs ours under `<name>-alt`.
+3. Install: `python3 install.py --target hermes`. If a skill of the same name already exists and differs, the installer of six pages leaves yours alone and installs ours under `<name>-alt`.
 4. Verify with the page's own check: `bash scripts/check.sh`.
 5. Undo with `python3 install.py --target hermes --uninstall`. It removes the files its manifest lists; the page's `docs/INSTALL.md` says what happens to a file you edited.
 
@@ -90,7 +94,7 @@ For `metis-momus`, the installer is inside the snapshot folder ([README, Quick s
 
 Paste this to an agent that may read files and run shell commands but must change nothing. Replace `PAGE` with a page folder name.
 
-> 1. Read the fit document named for PAGE in OVERVIEW.md: `docs/ADOPTION.md` for `delegation`, `library`, `mcp-stack` and `it-team`; `docs/WORKFLOW.md` for `request-budget`; the README for `change-protocol` and `metis-momus`.
+> 1. Read the fit document named for PAGE in OVERVIEW.md: `docs/ADOPTION.md` for `delegation`, `library`, `mcp-stack`, `it-team` and `code-team`; `docs/WORKFLOW.md` for `request-budget`; the README for `change-protocol` and `metis-momus`.
 > 2. In the folder of PAGE, run `bash scripts/check.sh`. Do not run `install.py` without `--dry-run`.
 > 3. Report one of: adopt, take the minimal first step, or skip. Give reasons from the fit document, and list anything you could not check.
 
@@ -102,7 +106,7 @@ A real run of step 2 in a copy of this tree, for `change-protocol`, printed this
 ALL CHECKS PASSED
 ```
 
-The same step was also run for `request-budget`, `delegation`, `library`, `mcp-stack` and `it-team`; each ended with the same line.
+The same step was also run for `request-budget`, `delegation`, `library`, `mcp-stack`, `it-team` and `code-team`; each ended with the same line.
 
 ## 8. Tested on, date, and links
 
