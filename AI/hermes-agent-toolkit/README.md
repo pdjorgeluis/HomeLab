@@ -17,6 +17,7 @@ in its own folder with install steps, an example and a way to verify it.
 | [Delegation](delegation/README.md) | A proposal for layered delegation: a coordinator hands cards to leads and their teams. Starts with a way for your own agents to judge whether it fits you; three installable skills and a card checker | Published |
 | [Library](library/README.md) | A compiled markdown knowledge base that agents keep: a fit guide so your own agents can judge it, an ingest tool, a lint, a scaffold, three installable skills, and an optional read-only search server with a session-start hook (with the costs of the hook spelled out) | Published |
 | [MCP stack](mcp-stack/README.md) | Choose, provision and audit MCP servers per agent profile, with the context cost measured on Hermes: an audit matrix tool, a tool-size tool, two installable skills and a fit guide | Published |
+| [IT team](it-team/README.md) | A proposal for running a small IT operations team of agent profiles over a self-hosted lab, with a human who approves: risk tiers and gates, plan and apply records with a shape-only checker, neutral role charters, a fit guide, and thirteen installable skills (four method, nine for products such as Proxmox, OPNsense, TrueNAS, Docker and Home Assistant) | Ready for review |
 
 More features are added one at a time. Planned topics, in no fixed order:
 a multi-agent profile layout, task-board dispatch, repeatable agent creation, and small
@@ -51,11 +52,16 @@ AI/hermes-agent-toolkit/
 │   ├── install.py
 │   ├── scripts/check.sh
 │   └── tools/library/         # ingest, lint, scaffold, server, templates, example, three skills
-└── mcp-stack/                 # self-contained project: MCP provisioning, audit and size tools, measurements
+├── mcp-stack/                 # self-contained project: MCP provisioning, audit and size tools, measurements
+│   ├── README.md
+│   ├── install.py
+│   ├── scripts/check.sh
+│   └── tools/mcp-stack/       # audit matrix, size tool, templates, example, two skills
+└── it-team/                   # self-contained project: IT operations method, plan checker, charters, 13 skills
     ├── README.md
     ├── install.py
     ├── scripts/check.sh
-    └── tools/mcp-stack/       # audit matrix, size tool, templates, example, two skills
+    └── tools/it-team/         # checker, templates, roles, example, four method and nine product skills
 ```
 
 ## Conventions for every feature page
