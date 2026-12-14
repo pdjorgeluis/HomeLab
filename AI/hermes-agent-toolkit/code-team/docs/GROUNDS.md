@@ -702,6 +702,32 @@ $ git branch --list 'slice/*'               (after the worktree was removed)
 
 What this shows, and no more: the skills' git commands work as written on a repository of this shape with this git version; git refuses to check out a branch that another worktree holds; `git worktree remove` refuses a worktree with modified or untracked files and leaves the branch in place; `git bisect run` finds the first commit that fails; exit status 125 makes it skip. The behaviour of other git versions was not tested. The skills also name, without showing them, git operations that they forbid (amending, rebasing, resetting away commits, forcing, pushing, merging, tagging); none of them was run.
 
+### CM19. `hermes kanban edit --help`
+
+Used for: OPERATIONS section 3 (the note on `--skill`): the options of `edit` name no skills option. Read only; `edit` itself was not run.
+
+```text
+$ hermes kanban edit --help
+usage: hermes kanban edit [-h] [--title TITLE] [--body BODY]
+                          [--priority PRIORITY] [--result RESULT]
+                          [--summary SUMMARY] [--metadata METADATA]
+                          task_id
+
+positional arguments:
+  task_id
+
+options:
+  -h, --help           show this help message and exit
+  --title TITLE        Replace the task title
+  --body BODY          Replace the task body
+  --priority PRIORITY  Replace the task priority
+  --result RESULT      Backfilled task result text for a done task
+  --summary SUMMARY    Structured handoff summary. Falls back to --result if
+                       omitted.
+  --metadata METADATA  JSON dict of structured facts to store on the latest
+                       completed run.
+```
+
 ### Which commands were run
 
 | Command | Run? |
@@ -717,6 +743,7 @@ What this shows, and no more: the skills' git commands work as written on a repo
 - The commands that create, change or delete: `hermes profile create`, `hermes profile delete`, `hermes kanban boards create`, `hermes kanban boards rm`, `hermes kanban create`, `hermes kanban link`, `hermes kanban block`, `hermes kanban unblock`, `hermes kanban comment`, `hermes kanban notify-subscribe`, `hermes tools enable`, `hermes tools disable`, `hermes gateway start`. Their flags come from `--help` only. No card, board, profile, subscription or setting was created or changed while writing this page.
 - `hermes config get approvals.mode`: the key name comes from the Security page (SE3), not from running the command. If the key is not set in your configuration, the command may print nothing or an error: write "not set".
 - `hermes -p <profile> ...`: used with commands above; `-p` was read from CM2 and from the Profiles page (PR9).
-- Untested, by design: a live board with an orchestrator and workers; a card of workspace kind `worktree` or `dir:`; the copying of a skill folder into a named profile's skills folder; whether a variable from a profile's environment file reaches a worker's terminal commands; whether a deny rule in a profile's `config.yaml` applies to a card's worker; what a dispatcher-spawned worker does at a dangerous-command prompt (PP4).
+- Tried only in the two small runs described in [ADOPTION.md](ADOPTION.md) (a bug lane on a live board, workers on `dir:` cards chained by `--parent`; the `worktree` kind was not used): the shapes in OPERATIONS section 3. Everything else below is untested.
+- Untested, by design: a card of workspace kind `worktree`; a live board with a fix round or an ESCALATE; the copying of a skill folder into a named profile's skills folder; whether a variable from a profile's environment file reaches a worker's terminal commands; whether a deny rule in a profile's `config.yaml` applies to a card's worker; what a dispatcher-spawned worker does at a dangerous-command prompt (PP4).
 
 Tested on Hermes only; other targets follow the vendors' documented conventions and are untested.

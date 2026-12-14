@@ -101,6 +101,8 @@ hermes kanban create "Fix long words in wrap()" --assignee <builder-profile> --b
 1. **A worktree you make with git, named on the card** (documented parts only): from the repository, `git worktree add -b <branch> <path>` (GROUNDS CM15), then `--workspace dir:<absolute path>`. Hermes says of a `dir:` workspace: "Must be an absolute path." (GROUNDS KB5.)
 2. **Hermes's own `worktree` kind**: `--workspace worktree --branch <branch>`. Hermes says: "Worker-side git worktree add creates it, using --branch when provided." (GROUNDS KB8.) Which repository it is cut from was not tested.
 
+**One observation, not documented behaviour.** `hermes kanban create --help` describes `--skill` as "Skill to force-load into the worker" (GROUNDS CM5). In the author's setup, a card created with `--skill <name>` whose assignee profile did not have a skill of that name made the worker exit within seconds, twice, and the card blocked (the board showed "Kanban owner refused: Kanban execution unknown"). The same card without `--skill` ran. It was seen once, on one version, and the cause was not examined. Check that the profile has the skill before you force it, or do not force skills. `hermes kanban edit` does not change a card's skills (its `--help` lists no such option, GROUNDS CM19), so a wrong card is archived and filed again with a new idempotency key.
+
 Add a dependency later with `hermes kanban link <parent_id> <child_id>` (GROUNDS CM6). Read a card with `hermes kanban show <card-id>`; answer a blocked card with `hermes kanban comment <card-id> "<answer>"`, then `hermes kanban unblock <card-id> --reason "<why it may go on>"` (GROUNDS CM14).
 
 ### 3i. When a worker stops
