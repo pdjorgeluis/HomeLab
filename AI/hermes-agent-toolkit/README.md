@@ -21,6 +21,7 @@ New here? Read the [overview](OVERVIEW.md) first: a short map of the pages, whic
 | [MCP stack](mcp-stack/README.md) | Choose, provision and audit MCP servers per agent profile, with the context cost measured on Hermes: an audit matrix tool, a tool-size tool, two installable skills and a fit guide | Published |
 | [IT team](it-team/README.md) | A proposal for running a small IT operations team of agent profiles over a self-hosted lab, with a human who approves: risk tiers and gates, plan and apply records with a shape-only checker, neutral role charters, a fit guide, and thirteen installable skills (four method, nine for products such as Proxmox, OPNsense, TrueNAS, Docker and Home Assistant) | Published |
 | [Code team](code-team/README.md) | A proposal for running software work through one orchestrator and three workers (scout, builder, verifier) with a human who ratifies: lanes, a chain of cards, four records with a shape-only checker, neutral role charters, a fit guide, and nine installable skills (two for the orchestrator, seven for the craft) | Published |
+| [Watchdog](watchdog/README.md) | A fit guide, a read-only decision table, an arming guide and the lessons of one rate-wall incident for an existing public watchdog repository for failing model requests. A documentation page: no installer and no skills, and no code copied from the repository | Published |
 
 More features are added one at a time. Planned topics, in no fixed order:
 a multi-agent profile layout, task-board dispatch, repeatable agent creation, and small
@@ -65,11 +66,15 @@ AI/hermes-agent-toolkit/
 │   ├── install.py
 │   ├── scripts/check.sh
 │   └── tools/it-team/         # checker, templates, roles, example, four method and nine product skills
-└── code-team/                 # self-contained project: code team method, record checker, charters, 9 skills
+├── code-team/                 # self-contained project: code team method, record checker, charters, 9 skills
+│   ├── README.md
+│   ├── install.py
+│   ├── scripts/check.sh
+│   └── tools/code-team/       # checker, templates, roles, example, two orchestrator and seven craft skills
+└── watchdog/                  # documentation page: fit guide, arming guide, incident lessons, doc checks (no installer, no skills)
     ├── README.md
-    ├── install.py
-    ├── scripts/check.sh
-    └── tools/code-team/       # checker, templates, roles, example, two orchestrator and seven craft skills
+    ├── docs/
+    └── scripts/check.sh
 ```
 
 ## Conventions for every feature page
