@@ -19,6 +19,8 @@ See [AI/ai-stack.md](AI/ai-stack.md) for a complete guide to running:
 
 ### Hermes Agent Toolkit
 
+New here? Start with the [overview](AI/hermes-agent-toolkit/OVERVIEW.md).
+
 See [AI/hermes-agent-toolkit/](AI/hermes-agent-toolkit/README.md) for features from a working Hermes multi-agent setup, starting with [Metis and Momus](AI/hermes-agent-toolkit/metis-momus/README.md) the [change protocol](AI/hermes-agent-toolkit/change-protocol/README.md) and [request budget](AI/hermes-agent-toolkit/request-budget/README.md).
 
 ## Repository Structure

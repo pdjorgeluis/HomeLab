@@ -4,6 +4,8 @@ Features from a working multi-agent [Hermes Agent](https://hermes-agent.nousrese
 setup, written up so other Hermes users can adopt them. Each feature lives
 in its own folder with install steps, an example and a way to verify it.
 
+New here? Read the [overview](OVERVIEW.md) first: a short map of the pages, which one to read for which problem, and what the toolkit does not prove.
+
 > Written from a real setup, with personal paths, names, hosts and keys removed.
 > Where a feature has been tested only on Hermes, its page says so.
 
