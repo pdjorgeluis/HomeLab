@@ -1,0 +1,113 @@
+# Hermes Agent Toolkit: start here
+
+**Abstract.** The toolkit is seven separate pages, each a proposal for running agents on Hermes, and none requires another. They are not equally documented: four have a fit guide and ask "Should you adopt this? Maybe not", one keeps its guidance in a workflow document, and two have no fit guide. The whole toolkit was written from one setup and tested on Hermes only, and a page claims a measured result only where section 5 says so.
+
+As of 2026-12-13, written against Hermes v0.22.6.
+
+## 1. What this is
+
+Seven self-contained pages, each in its own folder. Every one is a proposal, never a requirement. Most share these conventions (the exceptions are under the map):
+
+- Python standard library only, apart from the optional third-party `mcp` client where noted.
+- An `install.py` with `--dry-run` and `--uninstall` that prints a manifest of the files it wrote.
+- No silent edit to files of yours. `delegation`, `library`, `mcp-stack` and `it-team` state in their install documents that the installer never edits a configuration or an existing skill (`mcp-stack` also: services and hooks); `change-protocol` states that it never edits an existing instruction file; `request-budget` does not overwrite a differing skill unless you pass `--yes`, and then keeps a backup.
+- A privacy scan for contributors, and the one-line sentence in section 8.
+
+The [index](README.md) lists the pages with their status. This page is the guide.
+
+## 2. The map
+
+| Page | Problem it answers | What you get | Fit guide to read | Needs |
+|------|--------------------|--------------|-------------------|-------|
+| [metis-momus](metis-momus/README.md) | A vague request, or a drafted spec that may be incomplete, before work starts | Two tools, `metis.py` and `momus.py`. Skills: 0 beside the snapshot folder; the snapshot holds 2 `SKILL.md` files, one per tool | None: its README says what it is for | Python 3.11 or newer; a model backend (Momus has a limited offline mode) |
+| [change-protocol](change-protocol/README.md) | Changing an agent's setup without losing track of what you did | `chgcheck.py`, templates, a worked example. Skills: 1 | None: its README says what it is for; the [method](change-protocol/docs/WORKFLOW.md) is in a separate document | Python 3.10 or newer; `git` |
+| [request-budget](request-budget/README.md) | Spending fewer model requests and tokens on an agent task | `reqcount.py`, nine habits. Skills: 3 | Guidance sits in [WORKFLOW](request-budget/docs/WORKFLOW.md); no "Maybe not" section | Python 3.10 or newer; a Hermes `agent.log` to measure |
+| [delegation](delegation/README.md) | How agents hand work to each other on cards | `cardcheck.py`, card and gate templates. Skills: 3 | [ADOPTION](delegation/docs/ADOPTION.md) | Python 3.10 or newer; Hermes's task board |
+| [library](library/README.md) | Keeping a compiled markdown knowledge base that agents maintain | `ingest.py`, `lint.py`, `init.py`, an optional read-only server. Skills: 3 | [ADOPTION](library/docs/ADOPTION.md) | Python 3.10 or newer; the optional server needs `mcp` and `curl` |
+| [mcp-stack](mcp-stack/README.md) | Choosing, provisioning, auditing and costing MCP servers per profile | `mcpmatrix.py`, `mcpsize.py`. Skills: 2 | [ADOPTION](mcp-stack/docs/ADOPTION.md) | Python 3.10 or newer; Hermes; `mcpsize.py` needs `mcp` |
+| [it-team](it-team/README.md) | Running a small IT operations team of agent profiles over a self-hosted lab, with a human who approves | `plancheck.py`, templates, role charters, a worked example. Skills: 13 | [ADOPTION](it-team/docs/ADOPTION.md) | Python 3.10 or newer; `git`; for the roles, Hermes profiles and the task board |
+
+Differences from the shared conventions. `change-protocol` and `metis-momus` also install their tools, not only skills, and neither has an `-alt` name fallback (the other five do). `metis-momus` sends the text you submit to the model backend you configure ([README, Your data](metis-momus/README.md)).
+
+## 3. Which page first
+
+| If an adopter says | Read first |
+|--------------------|------------|
+| "I change my agent's setup and lose track of what changed" | [change-protocol](change-protocol/README.md) |
+| "My plans start from vague requests" | [metis-momus](metis-momus/README.md) |
+| "My agent uses too many requests or tokens" | [request-budget](request-budget/README.md) |
+| "My agents pass work to each other and it gets lost" | [delegation](delegation/docs/ADOPTION.md) |
+| "I keep re-asking the same questions about a pile of sources" | [library](library/docs/ADOPTION.md) |
+| "Every profile has different MCP servers and I cannot say why" | [mcp-stack](mcp-stack/docs/ADOPTION.md) |
+| "Agents may change my servers, network or storage, and I want gates" | [it-team](it-team/docs/ADOPTION.md) |
+
+Each of the four fit guides can end in "do not adopt". That is a normal outcome.
+
+## 4. How the pages relate
+
+Only relations that a page states in its own text are listed here.
+
+- `metis-momus` is a snapshot of a standalone project, refreshed when the maintainer asks ([README, Snapshot and upstream](metis-momus/README.md)).
+- `change-protocol` adapts its installer, privacy scanner and documentation shape from that standalone project ([NOTICE](change-protocol/NOTICE.md)).
+- `request-budget` adapts its tool, installer, scanner and documentation shape from `change-protocol` ([NOTICE](request-budget/NOTICE.md)).
+- `delegation` adapts its installer, privacy scanner, check script and documentation shape from `change-protocol` and `request-budget` ([NOTICE](delegation/NOTICE.md)).
+- `library` and `mcp-stack` adapt the same four parts from `change-protocol`, `request-budget` and `delegation` ([library NOTICE](library/NOTICE.md), [mcp-stack NOTICE](mcp-stack/NOTICE.md)).
+- `it-team` names the other five as related pages ([README, Documentation](it-team/README.md)). Its method names `metis-momus` as one way to get an independent plan review, and its fit guide names `change-protocol` and `delegation` as alternatives ([METHOD](it-team/docs/METHOD.md), [ADOPTION](it-team/docs/ADOPTION.md)).
+
+These are credits for borrowed layout and conventions. No page lists another as a requirement.
+
+**Suggested reading order (a suggestion, not a rule).** Following the credits above, a page that reuses another's conventions comes after it: `change-protocol`, `request-budget`, `delegation`, then `library` and `mcp-stack`, then `it-team`. `metis-momus` stands alone; read it whenever its problem is yours.
+
+## 5. What they share, and what they do not prove
+
+- **One setup.** The index says the pages come from a working setup, with its personal details removed ([index](README.md)). Nothing here shows they suit yours.
+- **One Hermes version.** They were written against Hermes v0.22.6.
+- **Tested on Hermes only.** Other targets are unverified.
+- **Shape checks, not truth checks.** The checkers (`chgcheck.py`, `cardcheck.py`, `plancheck.py`) read the form of a file and never judge whether a command is safe or a plan is sound.
+- **No measured benefit, except where a page measures something.** What each page itself measures:
+
+| Page | What it measures, by its own text |
+|------|-----------------------------------|
+| `mcp-stack` | Tool-list sizes of MCP servers, how Hermes presents MCP tools, and first-call input tokens, on one machine ([measurements](mcp-stack/docs/MEASUREMENTS.md)). Its fit guide says these are cost figures only, and nothing measures a benefit |
+| `library` | Timings and sizes of its optional session-start hook, on one machine, one day, against a ten-page example; no measurement that the hook or the library helps ([ADOPTION](library/docs/ADOPTION.md)) |
+| `request-budget` | Nothing of its own. It ships a tool that counts requests and tokens in a log you supply, and its eighth habit says to measure before claiming a saving |
+| `delegation`, `it-team` | Nothing. Each says plainly that it has no measured benefit |
+| `change-protocol`, `metis-momus` | Nothing. Neither page reports a measurement |
+
+- **Vendor commands not run on your version.** `it-team` says its product commands come from vendor documentation and were not run against your versions ([README](it-team/README.md)). `delegation`, `library` and `mcp-stack` list in their GROUNDS documents each Hermes command with the command that was run.
+
+## 6. How to adopt one page without touching the others
+
+1. Read the page's fit guide (the map names it). Stop here if the answer is "do not adopt".
+2. From the page's folder, preview: `python3 install.py --target hermes --dry-run`. It writes nothing.
+3. Install: `python3 install.py --target hermes`. If a skill of the same name already exists and differs, the installer of five pages leaves yours alone and installs ours under `<name>-alt`.
+4. Verify with the page's own check: `bash scripts/check.sh`.
+5. Undo with `python3 install.py --target hermes --uninstall`. It removes the files its manifest lists; the page's `docs/INSTALL.md` says what happens to a file you edited.
+
+For `metis-momus`, the installer is inside the snapshot folder ([README, Quick start](metis-momus/README.md)), and its check is `run-checks.sh`.
+
+## 7. Ask your own agent
+
+Paste this to an agent that may read files and run shell commands but must change nothing. Replace `PAGE` with a page folder name.
+
+> 1. Read the fit document named for PAGE in OVERVIEW.md: `docs/ADOPTION.md` for `delegation`, `library`, `mcp-stack` and `it-team`; `docs/WORKFLOW.md` for `request-budget`; the README for `change-protocol` and `metis-momus`.
+> 2. In the folder of PAGE, run `bash scripts/check.sh`. Do not run `install.py` without `--dry-run`.
+> 3. Report one of: adopt, take the minimal first step, or skip. Give reasons from the fit document, and list anything you could not check.
+
+The check writes only to a temporary scratch area and uses a throwaway home folder. For `library`, the check also starts a short-lived server on a local loopback port when `mcp` is installed, and skips that step otherwise. `metis-momus` has no `scripts/check.sh` at the top; its `run-checks.sh` was not run for this page.
+
+A real run of step 2 in a copy of this tree, for `change-protocol`, printed this as its last line, and a status check of the tree afterwards showed no changed file:
+
+```
+ALL CHECKS PASSED
+```
+
+The same step was also run for `request-budget`, `delegation`, `library`, `mcp-stack` and `it-team`; each ended with the same line.
+
+## 8. Tested on, date, and links
+
+Tested on Hermes only; other targets follow the vendors' documented conventions and are untested.
+
+As of 2026-12-13, written against Hermes v0.22.6.
+
+Links: the [toolkit index](README.md) and the [repository root](../../README.md).
