@@ -1,0 +1,19 @@
+# APPLY Add one invented DNS rewrite
+
+Plan: T1-minimal-PLAN.md
+Tier: T1
+Executed by: operator-example
+Restore point: 
+
+## Executed
+- Added the rewrite -> result: accepted.
+- Queried the name -> result: answer matches.
+
+## Post-state
+The rewrite exists and nothing else changed.
+
+## Live re-check
+Queried again after a minute; same answer.
+
+## Deviations
+None.
