@@ -5,7 +5,7 @@ Personal homelab configuration, guides, and tooling.
 ## Contents
 
 - **AI/** — AI stack setup guide (Ollama, LiteLLM, OpenCode, OCX)
-- **AI/hermes-agent-toolkit/** — Hermes Agent features you can adopt (Metis and Momus plan review, a change protocol, request budget, delegation, a compiled library, MCP provisioning, an IT operations team method, a code team method, a watchdog fit guide, more to come)
+- **AI/hermes-agent-toolkit/** — Hermes Agent features you can adopt (Metis and Momus plan review, a change protocol, request budget, delegation, a compiled library, MCP provisioning, an IT operations team method, a code team method, a watchdog fit guide, a skill library checker, more to come)
 
 ## Quick Start
 
