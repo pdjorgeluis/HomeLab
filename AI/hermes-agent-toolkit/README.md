@@ -23,6 +23,7 @@ New here? Read the [overview](OVERVIEW.md) first: a short map of the pages, whic
 | [Code team](code-team/README.md) | A proposal for running software work through one orchestrator and three workers (scout, builder, verifier) with a human who ratifies: lanes, a chain of cards, four records with a shape-only checker, neutral role charters, a fit guide, and nine installable skills (two for the orchestrator, seven for the craft) | Published |
 | [Watchdog](watchdog/README.md) | A fit guide, a read-only decision table, an arming guide and the lessons of one rate-wall incident for an existing public watchdog repository for failing model requests. A documentation page: no installer and no skills, and no code copied from the repository | Published |
 | [Skill craft](skill-craft/README.md) | A proposal for keeping a folder of Hermes skills tidy: the official guidance first, five small habits from one setup, and a read-only checker for shape problems in a folder of skills. It claims no benefit and says so | Published |
+| [Plugin rehearsal](plugin-rehearsal/README.md) | A proposal, in documents only, for trying a Hermes plugin on a throwaway clone of a profile before installing it into a live one: the official guidance first, a read-only decision table and eight optional steps from one setup. It claims no benefit and says so | Published |
 
 More features are added one at a time. Planned topics, in no fixed order:
 a multi-agent profile layout, task-board dispatch, repeatable agent creation, and small
@@ -76,10 +77,14 @@ AI/hermes-agent-toolkit/
 │   ├── README.md
 │   ├── docs/
 │   └── scripts/check.sh
-└── skill-craft/               # documentation page and read-only checker for a folder of skills (no installer, no skills)
+├── skill-craft/               # documentation page and read-only checker for a folder of skills (no installer, no skills)
+│   ├── README.md
+│   ├── docs/
+│   ├── tools/skill-craft/     # skillcheck.py
+│   └── scripts/check.sh
+└── plugin-rehearsal/          # documentation page: trying a plugin on a throwaway clone (no tool, no installer, no skills)
     ├── README.md
     ├── docs/
-    ├── tools/skill-craft/     # skillcheck.py
     └── scripts/check.sh
 ```
 
